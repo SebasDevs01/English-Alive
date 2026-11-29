@@ -27,6 +27,7 @@
   --radius-lg: 24px;
   --font-head: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
   --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 *,
@@ -38,6 +39,7 @@
 html {
   scroll-behavior: smooth;
   -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
 }
 
 body {
@@ -48,7 +50,19 @@ body {
   font-size: 16px;
   line-height: 1.6;
   overflow-x: clip;
+  overscroll-behavior-y: none;
   -webkit-font-smoothing: antialiased;
+}
+
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
 }
 
 img {
@@ -86,12 +100,20 @@ h1, h2, h3, h4 {
   font-weight: 800;
   font-size: 0.96rem;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 0.16s var(--ease-out), box-shadow 0.2s var(--ease-out), background-color 0.2s ease;
   text-align: center;
 }
 
-.btn:hover {
-  transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.btn:active {
+  transform: scale(0.97);
 }
 
 .btn-gold {
@@ -586,7 +608,13 @@ h1, h2, h3, h4 {
   font-weight: 700;
   font-size: 0.92rem;
   cursor: pointer;
-  transition: all 0.2s ease;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 0.16s var(--ease-out), border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.banner-tab:active {
+  transform: scale(0.97);
 }
 
 .banner-tab:hover {
@@ -2112,7 +2140,7 @@ h1, h2, h3, h4 {
   /* ---- Mobile sticky bar (single CTA + space on right for WhatsApp bubble) ---- */
   .mobile-sticky-bar {
     display: flex;
-    padding: 10px 76px 10px 14px;
+    padding: 10px 76px calc(10px + env(safe-area-inset-bottom)) 14px;
   }
 
   .mobile-sticky-bar .btn {
@@ -2230,7 +2258,7 @@ h1, h2, h3, h4 {
   }
 
   .mobile-sticky-bar {
-    padding: 9px 70px 9px 10px;
+    padding: 9px 70px calc(9px + env(safe-area-inset-bottom)) 10px;
   }
 
   .mobile-sticky-bar .btn {
@@ -2240,7 +2268,7 @@ h1, h2, h3, h4 {
 
   .fab-wa-wrap {
     right: 10px;
-    bottom: 6px;
+    bottom: calc(6px + env(safe-area-inset-bottom));
   }
 
   .fab-wa {
@@ -2252,10 +2280,30 @@ h1, h2, h3, h4 {
     left: 8px;
     right: 8px;
     max-width: calc(100vw - 16px);
-    bottom: 72px;
+    bottom: calc(72px + env(safe-area-inset-bottom));
   }
 
   .quiz-modal {
     padding: 22px 18px;
+  }
+}
+
+.fab-wa:active,
+.modality-btn:active,
+.banner-arrow:active {
+  transform: scale(0.95);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
