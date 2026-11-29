@@ -46,14 +46,23 @@
 
     function startAutoPlay() {
       stopAutoPlay();
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.hidden) return;
       autoPlayTimer = setInterval(() => {
         activateSlide(currentIndex + 1);
       }, 5000);
     }
 
     function stopAutoPlay() {
-      if (autoPlayTimer) clearInterval(autoPlayTimer);
+      if (autoPlayTimer) {
+        clearInterval(autoPlayTimer);
+        autoPlayTimer = null;
+      }
     }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stopAutoPlay();
+      else startAutoPlay();
+    });
 
     bannerTabs.forEach((tab, idx) => {
       tab.addEventListener("click", () => {
@@ -97,18 +106,28 @@
     });
   });
 
-  // 4. Urgency Countdown Timer
+  // 4. Urgency Countdown Timer (persists across page navigation in session)
   const timerEl = document.getElementById("urgencyCountdown");
   if (timerEl) {
-    let remaining = 14 * 60 + 47;
+    const STORAGE_KEY = "ea_urgency_end";
+    const DURATION_MS = (14 * 60 + 47) * 1000;
+    let endAt = Number(sessionStorage.getItem(STORAGE_KEY) || 0);
+    if (!endAt || endAt <= Date.now()) {
+      endAt = Date.now() + DURATION_MS;
+      sessionStorage.setItem(STORAGE_KEY, String(endAt));
+    }
     const tick = () => {
+      const remaining = Math.max(0, Math.floor((endAt - Date.now()) / 1000));
       const mins = String(Math.floor(remaining / 60)).padStart(2, "0");
       const secs = String(remaining % 60).padStart(2, "0");
       timerEl.textContent = `${mins}:${secs}`;
-      if (remaining > 0) remaining -= 1;
     };
     tick();
     setInterval(tick, 1000);
+  }
+
+  function isValidPhone(raw) {
+    return raw.replace(/\D/g, "").length >= 7;
   }
 
   // 5. WhatsApp Floating Quick-Form Popover (asks basic data before opening WhatsApp)
@@ -129,20 +148,58 @@
     const shouldOpen = typeof forceOpen === "boolean" ? forceOpen : !waPopover.classList.contains("open");
     waPopover.classList.toggle("open", shouldOpen);
     if (shouldOpen && waTooltip) waTooltip.classList.remove("visible");
+    if (shouldOpen) {
+      waPopover.querySelector('input[name="nombre"]')?.focus();
+    }
   }
 
   waFabBtn?.addEventListener("click", () => toggleWaPopover());
   waTooltip?.addEventListener("click", () => toggleWaPopover(true));
   waPopoverClose?.addEventListener("click", () => toggleWaPopover(false));
 
+  document.querySelectorAll("[data-open-wa]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      toggleWaPopover(true);
+    });
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!waPopover?.classList.contains("open")) return;
+    const target = e.target;
+    if (
+      !waPopover.contains(target) &&
+      !waFabBtn?.contains(target) &&
+      !waTooltip?.contains(target) &&
+      !target.closest?.("[data-open-wa]")
+    ) {
+      toggleWaPopover(false);
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      toggleWaPopover(false);
+      mobileDrawer?.classList.remove("open");
+    }
+  });
+
   waQuickForm?.addEventListener("submit", (e) => {
     e.preventDefault();
     const nombre = waQuickForm.querySelector('[name="nombre"]')?.value.trim() || "";
-    const whatsapp = waQuickForm.querySelector('[name="whatsapp"]')?.value.trim() || "";
+    const whatsappInput = waQuickForm.querySelector('[name="whatsapp"], [name="telefono"]');
+    const whatsapp = whatsappInput?.value.trim() || "";
     const programa = waQuickForm.querySelector('[name="programa"]')?.value.trim() || "Diagnóstico General";
     const modalidad = waQuickForm.querySelector('[name="modalidad"]')?.value.trim() || "Por definir";
+    const statusEl = waQuickForm.querySelector(".form-status");
 
-    if (!nombre || !whatsapp) return;
+    if (!nombre || !isValidPhone(whatsapp)) {
+      if (statusEl) {
+        statusEl.style.color = "var(--crimson)";
+        statusEl.textContent = "Ingresa tu nombre y un WhatsApp válido (mín. 7 dígitos).";
+      }
+      return;
+    }
 
     if (typeof fbq === "function") {
       fbq("track", "Lead", { content_name: `WhatsApp QuickForm - ${programa}` });
@@ -155,8 +212,13 @@
       `*Programa:* ${programa}\n` +
       `*Modalidad:* ${modalidad}`;
 
+    if (statusEl) {
+      statusEl.style.color = "var(--emerald)";
+      statusEl.textContent = "¡Listo! Abriendo WhatsApp...";
+    }
+
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
-    toggleWaPopover(false);
+    setTimeout(() => toggleWaPopover(false), 600);
   });
 
   // 6. Direct Plan Pre-Selection Buttons
@@ -185,8 +247,11 @@
       const objetivo = form.querySelector('[name="objetivo"]')?.value.trim() || "Recibir diagnóstico gratuito";
       const statusEl = form.querySelector(".form-status");
 
-      if (!nombre || !whatsapp) {
-        if (statusEl) statusEl.textContent = "Por favor ingresa tu nombre y número de WhatsApp.";
+      if (!nombre || !isValidPhone(whatsapp)) {
+        if (statusEl) {
+          statusEl.style.color = "var(--crimson)";
+          statusEl.textContent = "Por favor ingresa tu nombre y un WhatsApp válido (mín. 7 dígitos).";
+        }
         return;
       }
 

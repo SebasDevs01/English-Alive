@@ -318,7 +318,7 @@
             </div>
           </div>
 
-          <!-- Auto-Rotating Banner Controls -->
+          <!-- Banner Controls -->
           <div class="banner-controls">
             <div class="banner-dots" aria-label="Indicadores del banner">
               <button type="button" class="banner-dot active" data-banner-dot="0" aria-label="Slide Niños"></button>
@@ -326,7 +326,6 @@
               <button type="button" class="banner-dot" data-banner-dot="2" aria-label="Slide Adultos"></button>
               <button type="button" class="banner-dot" data-banner-dot="3" aria-label="Slide Certificaciones"></button>
             </div>
-            <span style="font-size:0.8rem;color:var(--muted);font-weight:600;"></span>
             <div class="banner-arrows">
               <button type="button" class="banner-arrow" id="bannerPrev" aria-label="Curso anterior">‹</button>
               <button type="button" class="banner-arrow" id="bannerNext" aria-label="Siguiente curso">›</button>
@@ -948,6 +947,7 @@
       <button type="submit" class="btn btn-wa" style="width:100%;padding:11px 16px;">
         Abrir WhatsApp con mi Diagnóstico ↗
       </button>
+      <p class="form-status" role="status" aria-live="polite" style="color:var(--crimson);margin:0;font-size:0.82rem;"></p>
     </form>
   </div>
 
@@ -967,8 +967,7 @@
   <!-- Mobile Sticky Bottom CTA Bar -->
   <div class="mobile-sticky-bar">
     <a href="#contacto" class="btn btn-gold">Diagnóstico GRATIS ↗</a>
-    <a href="https://wa.me/573168706057?text=Hola%20English%20Alive%2C%20quiero%20informaci%C3%B3n%20sobre%20los%20cursos."
-      target="_blank" rel="noopener noreferrer" class="btn btn-wa">WhatsApp</a>
+    <button type="button" class="btn btn-wa" data-open-wa>WhatsApp</button>
   </div>
 
   <script src="assets/js/main.js"></script>

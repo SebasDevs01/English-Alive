@@ -463,35 +463,32 @@
     </div>
   </footer>
 
-  <!-- WhatsApp Popover Form -->
+  <!-- Floating WhatsApp Quick-Form Popover -->
   <div class="wa-popover" id="waPopover" role="dialog" aria-modal="true" aria-label="Formulario rápido WhatsApp">
     <div class="wa-popover-head">
-      <span>💬 ¡Reclama tu Diagnóstico GRATIS!</span>
-      <button class="wa-popover-close" id="waPopoverClose" aria-label="Cerrar">✕</button>
+      <div>
+        <strong>💬 ¡Reclama tu Diagnóstico GRATIS!</strong>
+        <span>Déjanos 3 datos y te atendemos en WhatsApp</span>
+      </div>
+      <button type="button" class="wa-popover-close" id="waPopoverClose" aria-label="Cerrar">✕</button>
     </div>
-    <div class="wa-popover-body">
-      <form id="waQuickForm" novalidate>
-        <label for="wqNombre">Tu nombre</label>
-        <input id="wqNombre" name="nombre" type="text" placeholder="Nombre del papá/mamá" required>
-        <label for="wqTelefono">WhatsApp</label>
-        <input id="wqTelefono" name="telefono" type="tel" placeholder="Ej: 3001234567" required>
-        <label for="wqPrograma">Programa de interés</label>
-        <select id="wqPrograma" name="programa">
-          <option value="Niños (6-12 años)">Niños (6-12 años)</option>
-          <option value="Jóvenes (13-17 años)">Jóvenes (13-17 años)</option>
-        </select>
-        <label for="wqModalidad">Modalidad</label>
-        <select id="wqModalidad" name="modalidad">
-          <option value="Presencial">Presencial</option>
-          <option value="Virtual">Virtual</option>
-          <option value="Ambas">Cualquiera de las dos</option>
-        </select>
-        <button type="submit" class="btn btn-wa" style="width:100%;justify-content:center;margin-top:.5rem;">
-          Enviar por WhatsApp 📲
-        </button>
-        <p style="font-size:.72rem;color:#888;text-align:center;margin:.5rem 0 0;">Sin compromiso · Respuesta en minutos</p>
-      </form>
-    </div>
+    <form class="wa-popover-body" id="waQuickForm" novalidate>
+      <input id="wqNombre" name="nombre" type="text" placeholder="Nombre del papá/mamá *" required>
+      <input id="wqTelefono" name="whatsapp" type="tel" placeholder="Tu WhatsApp (Ej: 3001234567) *" required>
+      <select id="wqPrograma" name="programa">
+        <option value="Niños (6-12 años)">Programa: Niños (6-12 años)</option>
+        <option value="Jóvenes (13-17 años)">Programa: Jóvenes (13-17 años)</option>
+      </select>
+      <select id="wqModalidad" name="modalidad">
+        <option value="Presencial">Modalidad: Presencial</option>
+        <option value="Virtual en vivo">Modalidad: Virtual en vivo</option>
+        <option value="Ambas">Cualquiera de las dos</option>
+      </select>
+      <button type="submit" class="btn btn-wa" style="width:100%;padding:11px 16px;">
+        Abrir WhatsApp con mi Diagnóstico ↗
+      </button>
+      <p class="form-status" role="status" aria-live="polite" style="color:var(--crimson);margin:0;font-size:0.82rem;"></p>
+    </form>
   </div>
 
   <!-- Floating WhatsApp FAB -->
@@ -506,7 +503,7 @@
 
   <div class="mobile-sticky-bar">
     <a href="#registro" class="btn btn-gold">Diagnóstico GRATIS ↗</a>
-    <a href="https://wa.me/573168706057?text=Hola%20English%20Alive%2C%20info%20curso%20ni%C3%B1os%20y%20j%C3%B3venes." target="_blank" rel="noopener noreferrer" class="btn btn-wa">WhatsApp</a>
+    <button type="button" class="btn btn-wa" data-open-wa>WhatsApp</button>
   </div>
 
   <script src="../assets/js/main.js"></script>

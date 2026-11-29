@@ -41,6 +41,7 @@
             <button type="button" class="quiz-option" data-pain="Necesito aprobar un examen con fecha límite">⏱️ Tengo una meta o examen con fecha límite y necesito estrategia</button>
             <button type="button" class="quiz-option" data-pain="Busco un método dinámico y acompañamiento real">🧭 Busco horarios flexibles y acompañamiento cercano</button>
           </div>
+          <button type="button" class="quiz-back" data-quiz-back="1" style="margin-top:14px;background:none;border:0;color:var(--muted);font-weight:700;cursor:pointer;font-size:0.86rem;padding:4px 0;">← Volver al paso anterior</button>
         </div>
 
         <!-- Step 3: Lead Capture -->
@@ -49,7 +50,7 @@
           <h3 style="font-size:1.4rem;color:var(--navy);margin-bottom:6px;">Reclama tu Clase de Diagnóstico + Evaluación GRATIS</h3>
           <p id="quizSummaryText" style="color:var(--emerald);background:var(--emerald-soft);padding:10px 12px;border-radius:10px;font-size:0.86rem;font-weight:700;margin:0 0 16px;"></p>
 
-          <form id="quizFinalForm" class="cro-form">
+          <form id="quizFinalForm" class="cro-form" novalidate>
             <div class="field">
               <label for="quizName">Tu nombre completo</label>
               <input id="quizName" name="nombre" required placeholder="Ej: Laura Martínez">
@@ -69,7 +70,9 @@
             <button type="submit" class="btn btn-gold btn-lg" style="width:100%;">
               Enviar mi perfil y reclamar bono GRATIS ↗
             </button>
+            <p class="form-status" id="quizFormStatus" role="status" aria-live="polite" style="color:var(--crimson);"></p>
           </form>
+          <button type="button" class="quiz-back" data-quiz-back="2" style="margin-top:10px;background:none;border:0;color:var(--muted);font-weight:700;cursor:pointer;font-size:0.86rem;padding:4px 0;">← Cambiar respuesta anterior</button>
         </div>
       </div>
     </div>
@@ -111,6 +114,18 @@
   backdrop?.addEventListener("click", (e) => {
     if (e.target === backdrop) closeModal();
   });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && backdrop?.classList.contains("open")) {
+      closeModal();
+    }
+  });
+
+  document.querySelectorAll("[data-quiz-back]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetStep = Number(btn.getAttribute("data-quiz-back") || 1);
+      showStep(targetStep);
+    });
+  });
 
   // Also allow any button with [data-open-quiz] on the page to open this diagnostic modal
   document.querySelectorAll("[data-open-quiz]").forEach((btn) => {
@@ -142,6 +157,15 @@
     const nombre = document.getElementById("quizName").value.trim();
     const whatsapp = document.getElementById("quizPhone").value.trim();
     const modalidad = document.getElementById("quizMode").value;
+    const statusEl = document.getElementById("quizFormStatus");
+
+    if (!nombre || whatsapp.replace(/\D/g, "").length < 7) {
+      if (statusEl) {
+        statusEl.textContent = "Por favor ingresa tu nombre y un número de WhatsApp válido (mín. 7 dígitos).";
+      }
+      return;
+    }
+    if (statusEl) statusEl.textContent = "";
 
     /* ====================================================================
        META PIXEL EVENTO LEAD (DIAGNÓSTICO FLOTANTE):
