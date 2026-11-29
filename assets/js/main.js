@@ -250,7 +250,26 @@
     setTimeout(() => toggleWaPopover(false), 600);
   });
 
-  // 6. Direct Plan Pre-Selection Buttons
+  // 6. Modality Toggle in Plans + Direct Plan Pre-Selection Buttons
+  let selectedPlanModality = "Presencial (Bucaramanga)";
+  const modalityButtons = document.querySelectorAll("[data-modality-choice]");
+  if (modalityButtons.length > 0) {
+    modalityButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const choice = btn.getAttribute("data-modality-choice") || "Presencial (Bucaramanga)";
+        selectedPlanModality = choice;
+        modalityButtons.forEach((b) => b.classList.toggle("active", b === btn));
+        const isVirtual = choice.toLowerCase().includes("virtual");
+        document.querySelectorAll("[data-plan-meta-presencial]").forEach((metaEl) => {
+          const nextText = isVirtual
+            ? metaEl.getAttribute("data-plan-meta-virtual")
+            : metaEl.getAttribute("data-plan-meta-presencial");
+          if (nextText) metaEl.textContent = nextText;
+        });
+      });
+    });
+  }
+
   document.querySelectorAll("[data-select-plan]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const planValue = btn.getAttribute("data-select-plan");
@@ -258,6 +277,14 @@
       if (programSelect instanceof HTMLSelectElement && planValue) {
         const match = Array.from(programSelect.options).find((opt) => opt.value === planValue || opt.text === planValue);
         if (match) programSelect.value = match.value;
+      }
+      const modalitySelect = document.querySelector('#contacto select[name="modalidad"], #registro select[name="modalidad"]');
+      if (modalitySelect instanceof HTMLSelectElement && modalityButtons.length > 0) {
+        const isVirtual = selectedPlanModality.toLowerCase().includes("virtual");
+        const matchMod = Array.from(modalitySelect.options).find((opt) =>
+          isVirtual ? opt.value.toLowerCase().includes("virtual") : opt.value.toLowerCase().includes("presencial")
+        );
+        if (matchMod) modalitySelect.value = matchMod.value;
       }
     });
   });

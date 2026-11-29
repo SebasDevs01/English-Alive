@@ -1707,6 +1707,115 @@ h1, h2, h3, h4 {
   background: #fff;
 }
 
+/* ---------- Dropkiller-inspired CRO Upgrades ---------- */
+.rating-summary {
+  margin-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 18px;
+}
+
+.rating-score {
+  font-family: var(--font-head);
+  font-weight: 900;
+  font-size: 1.25rem;
+  color: var(--navy);
+}
+
+.rating-score span {
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.rating-stars {
+  color: #f59e0b;
+  letter-spacing: 1px;
+  font-size: 1rem;
+}
+
+.rating-count {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.testimonial-metric {
+  display: inline-block;
+  margin-top: 8px;
+  background: var(--emerald-soft);
+  color: var(--emerald);
+  border: 1px solid rgba(18, 128, 74, 0.2);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.swipe-hint {
+  display: none;
+  text-align: center;
+  margin: 12px 0 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.modality-toggle {
+  margin-top: 20px;
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  padding: 6px;
+  border-radius: 999px;
+}
+
+.modality-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 0.88rem;
+  padding: 9px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.modality-btn.active {
+  background: var(--navy);
+  color: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.faq-layout {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.faq-intro h2 {
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+
+.faq-intro p {
+  color: var(--muted);
+  margin: 0 0 16px;
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1120px) {
   .nav-links {
@@ -1728,8 +1837,13 @@ h1, h2, h3, h4 {
   .stack-wrapper,
   .lead-grid,
   .compare-box,
-  .plans-grid {
+  .plans-grid,
+  .faq-layout {
     grid-template-columns: 1fr;
+  }
+
+  .faq-layout {
+    gap: 24px;
   }
 
   .hero-grid {
@@ -1783,6 +1897,40 @@ h1, h2, h3, h4 {
   .youth-grid,
   .why-grid {
     grid-template-columns: 1fr;
+  }
+
+  .cards-3.testimonials-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 14px;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .cards-3.testimonials-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cards-3.testimonials-track .testimonial-card {
+    flex: 0 0 86%;
+    scroll-snap-align: start;
+  }
+
+  .swipe-hint {
+    display: block;
+  }
+
+  .modality-toggle {
+    width: 100%;
+    border-radius: var(--radius-md);
+  }
+
+  .modality-btn {
+    flex: 1;
+    font-size: 0.82rem;
+    padding: 9px 10px;
   }
 
   .impact-grid {

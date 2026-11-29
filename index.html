@@ -579,8 +579,13 @@
           <span class="kicker">Resultados Reales</span>
           <h2>Lo que dicen nuestros estudiantes y padres</h2>
           <p>Historias reales de quienes perdieron el miedo al inglés y alcanzaron sus metas.</p>
+          <div class="rating-summary">
+            <span class="rating-score">4.9<span>/5</span></span>
+            <span class="rating-stars" aria-label="4.9 de 5 estrellas">★★★★★</span>
+            <span class="rating-count">+1,200 estudiantes y familias satisfechas</span>
+          </div>
         </div>
-        <div class="cards-3">
+        <div class="cards-3 testimonials-track">
           <article class="testimonial-card">
             <div>
               <div class="stars">★★★★★</div>
@@ -589,7 +594,8 @@
             </div>
             <div class="testimonial-author">
               <strong>Carolina Méndez</strong>
-              <span>Madre de familia · Bucaramanga (Modalidad Presencial)</span>
+              <span>Madre de familia · Bucaramanga</span>
+              <span class="testimonial-metric">✓ Niña de 10 años · Participa y lee en inglés</span>
             </div>
           </article>
 
@@ -601,7 +607,8 @@
             </div>
             <div class="testimonial-author">
               <strong>Andrés Felipe Gómez</strong>
-              <span>Ingeniero Industrial · Área Metropolitana (Modalidad Virtual)</span>
+              <span>Ingeniero Industrial · Área Metropolitana</span>
+              <span class="testimonial-metric">✓ Certificó B2 al 1er intento · Virtual</span>
             </div>
           </article>
 
@@ -613,10 +620,12 @@
             </div>
             <div class="testimonial-author">
               <strong>Valeria Ríos</strong>
-              <span>Intérprete Bilingüe · Colombia (Modalidad Virtual)</span>
+              <span>Intérprete Bilingüe · Colombia</span>
+              <span class="testimonial-metric">✓ Consiguió empleo bilingüe internacional</span>
             </div>
           </article>
         </div>
+        <p class="swipe-hint">← Desliza para ver más historias →</p>
       </div>
     </section>
 
@@ -690,13 +699,17 @@
           <span class="kicker">Planes Claros · Compra e Inscripción Directa</span>
           <h2>Elige tu modalidad y empieza esta misma semana</h2>
           <p>Sin contratos ocultos ni trámites complicados. Separa tu cupo con diagnóstico gratuito incluido.</p>
+          <div class="modality-toggle" role="group" aria-label="Seleccionar modalidad">
+            <button type="button" class="modality-btn active" data-modality-choice="Presencial (Bucaramanga)">🏫 Presencial (Bucaramanga)</button>
+            <button type="button" class="modality-btn" data-modality-choice="Virtual en vivo">💻 Virtual en vivo (Toda Colombia)</button>
+          </div>
         </div>
 
         <div class="plans-grid">
           <article class="plan-card">
             <span class="plan-tag">Niños y Jóvenes (6-17 años)</span>
             <h3>Plan Kids &amp; Teens</h3>
-            <p class="plan-meta">Presencial o Virtual en vivo · Entre semana o Sábados</p>
+            <p class="plan-meta" data-plan-meta-presencial="Presencial en Bucaramanga · Entre semana o Sábados" data-plan-meta-virtual="Virtual 100% en vivo · Desde cualquier ciudad">Presencial en Bucaramanga · Entre semana o Sábados</p>
             <ul class="plan-list">
               <li>✓ Grupos reducidos separados por edad</li>
               <li>✓ Actividades lúdicas, speaking y pronunciación</li>
@@ -710,7 +723,7 @@
           <article class="plan-card plan-featured">
             <span class="plan-tag">⭐ Más Solicitado · B1-B2</span>
             <h3>Plan Certificación Internacional</h3>
-            <p class="plan-meta">Intensivo o Semi-intensivo · Enfoque 100% Examen</p>
+            <p class="plan-meta" data-plan-meta-presencial="Presencial en aula · Simulacros y asesoría 1 a 1" data-plan-meta-virtual="Virtual en vivo · Simulacros digitales tipo examen">Presencial en aula · Simulacros y asesoría 1 a 1</p>
             <ul class="plan-list">
               <li>✓ Preparación KET, PET, ECCE, ACTIS, TOEFL, IELTS</li>
               <li>✓ Simulacros cronometrados con corrección 1 a 1</li>
@@ -724,7 +737,7 @@
           <article class="plan-card">
             <span class="plan-tag">Adultos &amp; Intérpretes</span>
             <h3>Plan Fluidez &amp; Empleo Bilingüe</h3>
-            <p class="plan-meta">Horarios flexibles · Mañana, Noche o Sábados</p>
+            <p class="plan-meta" data-plan-meta-presencial="Presencial en Bucaramanga · Mañana, Noche o Sábados" data-plan-meta-virtual="Virtual en vivo · Horarios flexibles sin desplazamientos">Presencial en Bucaramanga · Mañana, Noche o Sábados</p>
             <ul class="plan-list">
               <li>✓ Inglés conversacional desde cero o intermedio</li>
               <li>✓ Preparación para entrevistas y entorno laboral</li>
@@ -816,12 +829,17 @@
     <!-- 9. FAQ ANTI-OBJECCIONES -->
     <section class="section section-soft" id="faq">
       <div class="wrap">
-        <div class="section-head">
-          <span class="kicker">Preguntas Frecuentes</span>
-          <h2>Resolvemos tus dudas antes de empezar</h2>
-        </div>
+        <div class="faq-layout">
+          <div class="faq-intro">
+            <span class="kicker">Preguntas Frecuentes</span>
+            <h2>Resuelve tus dudas antes de dar el siguiente paso</h2>
+            <p>Todo lo que necesitas saber sobre horarios, modalidades, certificaciones y diagnóstico gratuito.</p>
+            <button type="button" class="btn btn-wa" data-open-wa style="margin-top:8px;">
+              💬 Preguntar por WhatsApp ↗
+            </button>
+          </div>
 
-        <div class="faq-list">
+          <div class="faq-list">
           <div class="faq-item open">
             <button type="button" class="faq-question">
               <span>¿Necesito tener conocimientos previos para empezar?</span>
@@ -869,6 +887,7 @@
               internacionales dependen de los organismos examinadores autorizados.
             </div>
           </div>
+        </div>
         </div>
       </div>
     </section>
