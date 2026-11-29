@@ -1499,20 +1499,6 @@ h1, h2, h3, h4 {
   box-shadow: var(--shadow-md);
   border-color: var(--blue);
 }
-.why-card--highlight {
-  background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
-  color: #fff;
-  border-color: transparent;
-}
-.why-card--highlight h3,
-.why-card--highlight p {
-  color: #fff;
-}
-.why-card--highlight .why-tag {
-  background: rgba(255,255,255,.12);
-  color: #d6eaf8;
-  border-color: rgba(255,255,255,.2);
-}
 .why-icon {
   font-size: 2.2rem;
   line-height: 1;
@@ -1543,6 +1529,22 @@ h1, h2, h3, h4 {
   padding: 3px 10px;
   align-self: flex-start;
   margin-top: 4px;
+}
+.why-card--highlight {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+  color: #fff;
+  border-color: transparent;
+}
+.why-card--highlight h3 {
+  color: #ffffff;
+}
+.why-card--highlight p {
+  color: #dcebf9;
+}
+.why-card--highlight .why-tag {
+  background: rgba(255,255,255,.14);
+  color: #ffffff;
+  border-color: rgba(255,255,255,.28);
 }
 
 /* ---------- Clear Plans / Direct Enrollment ---------- */
