@@ -1447,7 +1447,7 @@ h1, h2, h3, h4 {
 
 /* ---------- Why English Alive Section ---------- */
 .why-section {
-  background: var(--paper);
+  background: var(--soft);
 }
 .why-grid {
   display: grid;
@@ -1456,7 +1456,7 @@ h1, h2, h3, h4 {
   margin-top: 40px;
 }
 .why-card {
-  background: var(--soft);
+  background: var(--paper);
   border-radius: var(--radius-md);
   padding: 28px 24px;
   border: 1.5px solid var(--line);
@@ -1789,21 +1789,14 @@ h1, h2, h3, h4 {
     font-size: 0.9rem;
   }
 
-  .fab-wa-wrap {
-    bottom: 74px;
-    right: 14px;
+  .fab-wa-wrap,
+  .fab-quiz {
+    display: none;
   }
 
   .wa-popover {
-    bottom: 142px;
+    bottom: 78px;
     right: 14px;
-  }
-
-  .fab-quiz {
-    bottom: 76px;
-    left: 14px;
-    padding: 10px 14px;
-    font-size: 0.82rem;
   }
 
   .wa-tooltip {
