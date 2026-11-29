@@ -47,6 +47,7 @@ body {
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.6;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -1778,6 +1779,107 @@ h1, h2, h3, h4 {
     padding: 24px 20px;
   }
 
+  /* ---- Hero mobile ---- */
+  .hero {
+    padding: 36px 0 48px;
+  }
+
+  .hero-grid {
+    gap: 32px;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.9rem, 7vw, 2.6rem);
+  }
+
+  .hero-visual {
+    max-width: 420px;
+    margin-inline: auto;
+  }
+
+  .hero-floating-card {
+    left: 10px;
+    bottom: 10px;
+    padding: 10px 14px;
+    gap: 10px;
+  }
+
+  .hero-floating-card strong {
+    font-size: 0.82rem;
+  }
+
+  .hero-floating-card span {
+    font-size: 0.75rem;
+  }
+
+  /* ---- Urgency bar mobile: stack vertically ---- */
+  .urgency-inner {
+    flex-direction: column;
+    gap: 4px;
+    text-align: center;
+    padding: 10px 16px;
+  }
+
+  .urgency-timer {
+    font-size: 0.85rem;
+  }
+
+  /* ---- Stack / Value section ---- */
+  .stack-wrapper {
+    gap: 20px;
+  }
+
+  .stack-card,
+  .bonus-card {
+    padding: 24px 18px;
+  }
+
+  .stack-item {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* ---- Compare box ---- */
+  .compare-box {
+    gap: 14px;
+  }
+
+  /* ---- Lead / Contact form ---- */
+  .lead-grid {
+    gap: 28px;
+  }
+
+  .form-card {
+    padding: 24px 18px;
+  }
+
+  /* ---- Plans ---- */
+  .plans-grid {
+    gap: 20px;
+  }
+
+  /* ---- Section head ---- */
+  .section-head h2 {
+    font-size: clamp(1.5rem, 6vw, 2rem);
+  }
+
+  /* ---- Why grid cards ---- */
+  .why-card {
+    padding: 20px 16px;
+  }
+
+  /* ---- Testimonials ---- */
+  .testimonial-card {
+    padding: 20px 18px;
+  }
+
+  /* ---- FAQ ---- */
+  .faq-question {
+    font-size: 0.95rem;
+    padding: 14px 0;
+  }
+
+  /* ---- Mobile sticky bar ---- */
   .mobile-sticky-bar {
     display: flex;
     gap: 10px;
@@ -1789,14 +1891,19 @@ h1, h2, h3, h4 {
     font-size: 0.9rem;
   }
 
+  /* ---- FABs hidden on mobile (sticky bar handles it) ---- */
   .fab-wa-wrap,
   .fab-quiz {
     display: none;
   }
 
+  /* ---- Popover repositioned above sticky bar ---- */
   .wa-popover {
     bottom: 78px;
     right: 14px;
+    left: 14px;
+    max-width: calc(100vw - 28px);
+    width: auto;
   }
 
   .wa-tooltip {
@@ -1805,5 +1912,92 @@ h1, h2, h3, h4 {
 
   body {
     padding-bottom: 66px;
+  }
+}
+
+/* ---- Very small phones (< 480px) ---- */
+@media (max-width: 480px) {
+  .hero-cta-group {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .hero-cta-group .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .trust-micro {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .impact-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .impact-item {
+    padding: 16px 12px;
+  }
+
+  .impact-num {
+    font-size: 2rem;
+  }
+
+  .btn-lg {
+    padding: 14px 20px;
+    font-size: 1rem;
+  }
+
+  .section-head h2 {
+    font-size: 1.45rem;
+  }
+
+  .stack-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .stack-item .pill {
+    align-self: flex-start;
+  }
+
+  .compare-box {
+    flex-direction: column;
+  }
+
+  .plan-card {
+    padding: 24px 16px;
+  }
+
+  .plan-price {
+    font-size: 2.2rem;
+  }
+
+  .footer-grid {
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .footer-links {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .mobile-sticky-bar .btn {
+    font-size: 0.82rem;
+    padding: 11px 10px;
+  }
+
+  .wa-popover {
+    left: 8px;
+    right: 8px;
+    max-width: calc(100vw - 16px);
+    bottom: 74px;
+  }
+
+  .quiz-modal {
+    padding: 22px 18px;
   }
 }
