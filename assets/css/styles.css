@@ -210,16 +210,18 @@ h1, h2, h3, h4 {
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   font-family: var(--font-head);
   font-weight: 900;
-  font-size: 1.15rem;
+  font-size: 1.08rem;
   color: var(--navy);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .brand-logo {
-  width: 54px;
-  height: 54px;
+  width: 48px;
+  height: 48px;
   border-radius: 12px;
   overflow: hidden;
   border: 1px solid var(--line);
@@ -235,20 +237,26 @@ h1, h2, h3, h4 {
 
 .brand-sub {
   display: block;
-  font-size: 0.65rem;
+  font-size: 0.62rem;
   font-weight: 800;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--blue);
+  white-space: nowrap;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 22px;
-  font-size: 0.92rem;
+  gap: 16px;
+  font-size: 0.88rem;
   font-weight: 600;
   color: var(--ink);
+  white-space: nowrap;
+}
+
+.nav-links a {
+  white-space: nowrap;
 }
 
 .nav-links a:hover {
@@ -258,10 +266,12 @@ h1, h2, h3, h4 {
 .nav-pill {
   background: var(--sky);
   color: var(--blue);
-  padding: 6px 12px;
+  padding: 7px 13px;
   border-radius: 999px;
   font-weight: 700;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .nav-pill:hover {
@@ -273,6 +283,13 @@ h1, h2, h3, h4 {
   display: flex;
   align-items: center;
   gap: 10px;
+  flex-shrink: 0;
+}
+
+.nav-actions .btn {
+  padding: 11px 18px;
+  font-size: 0.88rem;
+  white-space: nowrap;
 }
 
 .menu-toggle {
@@ -1334,18 +1351,278 @@ h1, h2, h3, h4 {
   border-top: 1px solid rgba(255, 255, 255, 0.14);
 }
 
+/* ---------- Auto-Rotating Banner Controls ---------- */
+.banner-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 20px;
+  background: var(--soft);
+  border-top: 1px solid var(--line);
+}
+
+.banner-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.banner-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: 0;
+  background: #c5d4e6;
+  cursor: pointer;
+  transition: width 0.25s ease, background-color 0.25s ease;
+  padding: 0;
+}
+
+.banner-dot.active {
+  width: 28px;
+  background: var(--blue);
+}
+
+.banner-arrows {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.banner-arrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--navy);
+  font-weight: 800;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.banner-arrow:hover {
+  background: var(--navy);
+  color: #fff;
+}
+
+/* ---------- Clear Plans / Direct Enrollment ---------- */
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  align-items: stretch;
+}
+
+.plan-card {
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 30px 26px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.plan-card.plan-featured {
+  border-color: var(--gold);
+  box-shadow: var(--shadow-md);
+  background: linear-gradient(180deg, #fffdf7 0%, #ffffff 100%);
+}
+
+.plan-tag {
+  display: inline-block;
+  align-self: flex-start;
+  background: var(--sky);
+  color: var(--blue);
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.plan-featured .plan-tag {
+  background: var(--gold);
+  color: var(--navy-deep);
+}
+
+.plan-card h3 {
+  font-size: 1.35rem;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.plan-meta {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+.plan-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+  display: grid;
+  gap: 10px;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.plan-list li {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.plan-card .btn {
+  margin-top: auto;
+  width: 100%;
+}
+
+/* ---------- Youth & Kids Gamified Strip ---------- */
+.youth-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.youth-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.youth-emoji {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.youth-card h4 {
+  font-size: 1.05rem;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.youth-card p {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* ---------- WhatsApp Quick-Form Popover ---------- */
+.fab-wa {
+  border: 0;
+  cursor: pointer;
+}
+
+.wa-popover {
+  position: fixed;
+  right: 22px;
+  bottom: 94px;
+  z-index: 65;
+  width: min(350px, calc(100vw - 28px));
+  background: #fff;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  display: none;
+  animation: fadeIn 0.25s ease;
+}
+
+.wa-popover.open {
+  display: block;
+}
+
+.wa-popover-head {
+  background: #075e54;
+  color: #fff;
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.wa-popover-head strong {
+  display: block;
+  font-size: 0.96rem;
+}
+
+.wa-popover-head span {
+  font-size: 0.78rem;
+  opacity: 0.9;
+}
+
+.wa-popover-close {
+  background: rgba(255, 255, 255, 0.16);
+  border: 0;
+  color: #fff;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.wa-popover-body {
+  padding: 16px;
+  display: grid;
+  gap: 10px;
+}
+
+.wa-popover-body input,
+.wa-popover-body select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  background: var(--soft);
+}
+
+.wa-popover-body input:focus,
+.wa-popover-body select:focus {
+  outline: none;
+  border-color: #075e54;
+  background: #fff;
+}
+
 /* ---------- Responsive ---------- */
+@media (max-width: 1120px) {
+  .nav-links {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+}
+
 @media (max-width: 960px) {
   .hero-grid,
   .banner-slide,
   .stack-wrapper,
   .lead-grid,
-  .compare-box {
+  .compare-box,
+  .plans-grid {
     grid-template-columns: 1fr;
   }
 
   .cards-3,
-  .steps-3 {
+  .steps-3,
+  .youth-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -1360,19 +1637,15 @@ h1, h2, h3, h4 {
 }
 
 @media (max-width: 768px) {
-  .nav-links,
   .nav-actions .btn {
     display: none;
-  }
-
-  .menu-toggle {
-    display: inline-flex;
   }
 
   .cards-3,
   .cards-2,
   .steps-3,
-  .trust-grid {
+  .trust-grid,
+  .youth-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1397,6 +1670,11 @@ h1, h2, h3, h4 {
 
   .fab-wa-wrap {
     bottom: 74px;
+    right: 14px;
+  }
+
+  .wa-popover {
+    bottom: 142px;
     right: 14px;
   }
 

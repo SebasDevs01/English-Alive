@@ -1,5 +1,6 @@
 /* ==========================================================================
-   English Alive — Core Interactivity, Banner, FAQ, Countdown & Meta Pixel
+   English Alive — Core Interactivity, Auto-Rotating Banner, WhatsApp Pre-Form,
+   Plan Selector, FAQ Accordion, Countdown & Meta Pixel Lead
    ========================================================================== */
 
 (function () {
@@ -17,20 +18,71 @@
     });
   }
 
-  // 2. Interactive Course Visual Banner Tabs
-  const bannerTabs = document.querySelectorAll("[data-banner-tab]");
-  const bannerSlides = document.querySelectorAll("[data-banner-slide]");
+  // 2. Auto-Rotating Course Visual Banner (5s interval + pause on hover + arrows/dots)
+  const bannerTabs = Array.from(document.querySelectorAll("[data-banner-tab]"));
+  const bannerSlides = Array.from(document.querySelectorAll("[data-banner-slide]"));
+  const bannerDots = Array.from(document.querySelectorAll("[data-banner-dot]"));
+  const bannerStage = document.querySelector(".course-banner-stage");
+  const prevBtn = document.getElementById("bannerPrev");
+  const nextBtn = document.getElementById("bannerNext");
+
   if (bannerTabs.length && bannerSlides.length) {
-    bannerTabs.forEach((tab) => {
+    let currentIndex = 0;
+    let autoPlayTimer = null;
+
+    function activateSlide(index) {
+      currentIndex = (index + bannerSlides.length) % bannerSlides.length;
+      const target = bannerTabs[currentIndex].getAttribute("data-banner-tab");
+
+      bannerTabs.forEach((t) => t.classList.remove("active"));
+      bannerSlides.forEach((s) => s.classList.remove("active"));
+      bannerDots.forEach((d) => d.classList.remove("active"));
+
+      bannerTabs[currentIndex].classList.add("active");
+      const activeSlide = document.querySelector(`[data-banner-slide="${target}"]`);
+      if (activeSlide) activeSlide.classList.add("active");
+      if (bannerDots[currentIndex]) bannerDots[currentIndex].classList.add("active");
+    }
+
+    function startAutoPlay() {
+      stopAutoPlay();
+      autoPlayTimer = setInterval(() => {
+        activateSlide(currentIndex + 1);
+      }, 5000);
+    }
+
+    function stopAutoPlay() {
+      if (autoPlayTimer) clearInterval(autoPlayTimer);
+    }
+
+    bannerTabs.forEach((tab, idx) => {
       tab.addEventListener("click", () => {
-        const target = tab.getAttribute("data-banner-tab");
-        bannerTabs.forEach((t) => t.classList.remove("active"));
-        bannerSlides.forEach((s) => s.classList.remove("active"));
-        tab.classList.add("active");
-        const activeSlide = document.querySelector(`[data-banner-slide="${target}"]`);
-        if (activeSlide) activeSlide.classList.add("active");
+        activateSlide(idx);
+        startAutoPlay();
       });
     });
+
+    bannerDots.forEach((dot, idx) => {
+      dot.addEventListener("click", () => {
+        activateSlide(idx);
+        startAutoPlay();
+      });
+    });
+
+    prevBtn?.addEventListener("click", () => {
+      activateSlide(currentIndex - 1);
+      startAutoPlay();
+    });
+
+    nextBtn?.addEventListener("click", () => {
+      activateSlide(currentIndex + 1);
+      startAutoPlay();
+    });
+
+    bannerStage?.addEventListener("mouseenter", stopAutoPlay);
+    bannerStage?.addEventListener("mouseleave", startAutoPlay);
+
+    startAutoPlay();
   }
 
   // 3. FAQ Anti-Objection Accordion
@@ -45,10 +97,10 @@
     });
   });
 
-  // 4. Urgency Countdown Timer (resets cleanly per session for real-time urgency)
+  // 4. Urgency Countdown Timer
   const timerEl = document.getElementById("urgencyCountdown");
   if (timerEl) {
-    let remaining = 14 * 60 + 47; // 14m 47s
+    let remaining = 14 * 60 + 47;
     const tick = () => {
       const mins = String(Math.floor(remaining / 60)).padStart(2, "0");
       const secs = String(remaining % 60).padStart(2, "0");
@@ -59,7 +111,7 @@
     setInterval(tick, 1000);
   }
 
-  // 5. WhatsApp Floating Hook Tooltip (appears after 4 seconds)
+  // 5. WhatsApp Floating Quick-Form Popover (asks basic data before opening WhatsApp)
   const waTooltip = document.getElementById("waTooltip");
   if (waTooltip) {
     setTimeout(() => {
@@ -67,9 +119,62 @@
     }, 4000);
   }
 
-  // 6. High-Conversion Lead Form Submit -> Meta Pixel Lead Event + WhatsApp Redirect
+  const waFabBtn = document.getElementById("waFabBtn");
+  const waPopover = document.getElementById("waPopover");
+  const waPopoverClose = document.getElementById("waPopoverClose");
+  const waQuickForm = document.getElementById("waQuickForm");
+
+  function toggleWaPopover(forceOpen) {
+    if (!waPopover) return;
+    const shouldOpen = typeof forceOpen === "boolean" ? forceOpen : !waPopover.classList.contains("open");
+    waPopover.classList.toggle("open", shouldOpen);
+    if (shouldOpen && waTooltip) waTooltip.classList.remove("visible");
+  }
+
+  waFabBtn?.addEventListener("click", () => toggleWaPopover());
+  waTooltip?.addEventListener("click", () => toggleWaPopover(true));
+  waPopoverClose?.addEventListener("click", () => toggleWaPopover(false));
+
+  waQuickForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const nombre = waQuickForm.querySelector('[name="nombre"]')?.value.trim() || "";
+    const whatsapp = waQuickForm.querySelector('[name="whatsapp"]')?.value.trim() || "";
+    const programa = waQuickForm.querySelector('[name="programa"]')?.value.trim() || "Diagnóstico General";
+    const modalidad = waQuickForm.querySelector('[name="modalidad"]')?.value.trim() || "Por definir";
+
+    if (!nombre || !whatsapp) return;
+
+    if (typeof fbq === "function") {
+      fbq("track", "Lead", { content_name: `WhatsApp QuickForm - ${programa}` });
+    }
+
+    const msg =
+      `¡Hola English Alive! 👋 Quiero pedir mi *Clase de Diagnóstico + Evaluación GRATIS*:\n\n` +
+      `*Nombre:* ${nombre}\n` +
+      `*WhatsApp:* ${whatsapp}\n` +
+      `*Programa:* ${programa}\n` +
+      `*Modalidad:* ${modalidad}`;
+
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    toggleWaPopover(false);
+  });
+
+  // 6. Direct Plan Pre-Selection Buttons
+  document.querySelectorAll("[data-select-plan]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const planValue = btn.getAttribute("data-select-plan");
+      const programSelect = document.querySelector('#contacto select[name="programa"], #registro select[name="programa"]');
+      if (programSelect && planValue) {
+        const match = Array.from(programSelect.options).find((opt) => opt.value === planValue || opt.text === planValue);
+        if (match) programSelect.value = match.value;
+      }
+    });
+  });
+
+  // 7. High-Conversion Lead Form Submit -> Meta Pixel Lead Event + WhatsApp Redirect
   const leadForms = document.querySelectorAll(".cro-form");
   leadForms.forEach((form) => {
+    if (form.id === "waQuickForm") return;
     form.addEventListener("submit", (e) => {
       e.preventDefault();
 
@@ -87,8 +192,7 @@
 
       /* ====================================================================
          META PIXEL EVENTO LEAD:
-         Descomenta la siguiente línea cuando pegues tu Meta Pixel ID en <head>:
-         if (typeof fbq === 'function') { fbq('track', 'Lead', { content_name: programa }); }
+         Dispara automáticamente el evento Lead cuando se envía el formulario.
          ==================================================================== */
       if (typeof fbq === "function") {
         fbq("track", "Lead", { content_name: programa });

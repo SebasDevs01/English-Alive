@@ -1,0 +1,13 @@
+# Original client reference file — do not deploy
+english_alive_web-1.html
+
+# OS / editor junk
+*.bak
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Node / build artifacts (future-proofing)
+node_modules/
+dist/
+.env

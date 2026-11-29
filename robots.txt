@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sebasdevs01.github.io/English-Alive/sitemap.xml

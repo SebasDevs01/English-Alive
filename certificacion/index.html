@@ -3,8 +3,46 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Certificación Internacional de Inglés B1-B2 | English Alive</title>
-  <meta name="description" content="Prepárate para certificar tu nivel de inglés B1-B2 o aprobar KET, PET, ECCE, ACTIS, TOEFL e IELTS con estrategia, simulacros y asesoría personalizada. Presencial y virtual.">
+  <title>Certificación Internacional de Inglés B1-B2 en Colombia | English Alive</title>
+  <meta name="description" content="Prepárate para KET, PET, ECCE, ACTIS, TOEFL e IELTS con estrategia, simulacros y asesoría personalizada. Clases presenciales y virtuales desde Bucaramanga. Evaluación de nivel GRATIS.">
+  <meta name="keywords" content="certificación inglés B1 B2 Colombia, TOEFL Bucaramanga, IELTS Colombia, ECCE ACTIS, preparación examen inglés, English Alive certificación">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://sebasdevs01.github.io/English-Alive/certificacion/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebasdevs01.github.io/English-Alive/certificacion/">
+  <meta property="og:title" content="Certificación Internacional B1-B2 — English Alive">
+  <meta property="og:description" content="Aprueba KET, PET, TOEFL, IELTS con estrategia y simulacros reales. ¡Evaluación de nivel GRATIS hoy!">
+  <meta property="og:image" content="https://sebasdevs01.github.io/English-Alive/assets/images/course-certificacion.jpg">
+  <meta property="og:locale" content="es_CO">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Certificación Internacional B1-B2 — English Alive">
+  <meta name="twitter:description" content="Estrategia + simulacros para KET, PET, TOEFL, IELTS. ¡Evaluación GRATIS!">
+  <meta name="twitter:image" content="https://sebasdevs01.github.io/English-Alive/assets/images/course-certificacion.jpg">
+
+  <!-- Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "name": "Certificación Internacional de Inglés B1-B2",
+    "description": "Preparación intensiva para exámenes internacionales: KET, PET, ECCE, ACTIS, TOEFL e IELTS. Estrategia, simulacros y asesoría personalizada presencial y virtual desde Bucaramanga.",
+    "provider": {
+      "@type": "EducationalOrganization",
+      "name": "English Alive",
+      "url": "https://sebasdevs01.github.io/English-Alive/",
+      "address": { "@type": "PostalAddress", "addressLocality": "Bucaramanga", "addressCountry": "CO" },
+      "contactPoint": { "@type": "ContactPoint", "telephone": "+573168706057", "contactType": "sales" }
+    },
+    "offers": { "@type": "Offer", "priceCurrency": "COP", "availability": "https://schema.org/InStock" },
+    "hasCourseInstance": [
+      { "@type": "CourseInstance", "courseMode": "OnlineEventAttendanceMode", "name": "Virtual en vivo" },
+      { "@type": "CourseInstance", "courseMode": "OfflineEventAttendanceMode", "name": "Presencial Bucaramanga" }
+    ]
+  }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -427,14 +465,48 @@
     </div>
   </footer>
 
-  <!-- Floating WhatsApp -->
+  <!-- WhatsApp Popover Form -->
+  <div class="wa-popover" id="waPopover" role="dialog" aria-modal="true" aria-label="Formulario rápido WhatsApp">
+    <div class="wa-popover-head">
+      <span>💬 ¡Evalúa tu nivel GRATIS!</span>
+      <button class="wa-popover-close" id="waPopoverClose" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="wa-popover-body">
+      <form id="waQuickForm" novalidate>
+        <label for="wqNombre">Tu nombre</label>
+        <input id="wqNombre" name="nombre" type="text" placeholder="Nombre completo" required>
+        <label for="wqTelefono">WhatsApp</label>
+        <input id="wqTelefono" name="telefono" type="tel" placeholder="Ej: 3001234567" required>
+        <label for="wqPrograma">Examen / Certificación</label>
+        <select id="wqPrograma" name="programa">
+          <option value="Certificación B1-B2">Certificación B1-B2</option>
+          <option value="IELTS">IELTS</option>
+          <option value="TOEFL">TOEFL</option>
+          <option value="KET / PET / ECCE / ACTIS">KET / PET / ECCE / ACTIS</option>
+          <option value="Asesoría general">Asesoría general</option>
+        </select>
+        <label for="wqModalidad">Modalidad</label>
+        <select id="wqModalidad" name="modalidad">
+          <option value="Presencial">Presencial</option>
+          <option value="Virtual">Virtual</option>
+          <option value="Ambas">Cualquiera de las dos</option>
+        </select>
+        <button type="submit" class="btn btn-wa" style="width:100%;justify-content:center;margin-top:.5rem;">
+          Enviar por WhatsApp 📲
+        </button>
+        <p style="font-size:.72rem;color:#888;text-align:center;margin:.5rem 0 0;">Sin compromiso · Respuesta en minutos</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp FAB -->
   <div class="fab-wa-wrap">
-    <div class="wa-tooltip" id="waTooltip">
+    <div class="wa-tooltip" id="waTooltip" style="cursor:pointer;">
       ¿Dudas con tu examen? Reclama tu <strong>Evaluación de Nivel GRATIS</strong> 🎓
     </div>
-    <a class="fab-wa" href="https://wa.me/573168706057?text=Hola%20English%20Alive%2C%20quiero%20informaci%C3%B3n%20sobre%20Certificaci%C3%B3n%20Internacional%20B1-B2%20y%20reclamar%20mi%20evaluaci%C3%B3n%20de%20nivel%20GRATIS." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Certificación">
+    <button type="button" class="fab-wa" id="waFabBtn" aria-label="Abrir formulario WhatsApp">
       <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.531.078-1.203.109-1.938-.125-.453-.141-1.031-.328-1.766-.656-3.094-1.344-5.109-4.469-5.266-4.672-.156-.203-1.266-1.688-1.266-3.219 0-1.531.797-2.281 1.078-2.594.281-.313.625-.391.828-.391.203 0 .406 0 .594.016.188.016.438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.156.344-.313.516-.156.172-.328.391-.469.531-.156.156-.313.328-.141.641.172.313.781 1.281 1.672 2.078 1.156 1.031 2.125 1.344 2.438 1.5.313.156.484.125.672-.078.188-.203.766-.891.969-1.203.203-.313.406-.266.688-.156.281.109 1.781.844 2.094 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/></svg>
-    </a>
+    </button>
   </div>
 
   <div class="mobile-sticky-bar">
