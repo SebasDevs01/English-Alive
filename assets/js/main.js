@@ -111,23 +111,53 @@
   if (timerEl) {
     const STORAGE_KEY = "ea_urgency_end";
     const DURATION_MS = (14 * 60 + 47) * 1000;
-    let endAt = Number(sessionStorage.getItem(STORAGE_KEY) || 0);
-    if (!endAt || endAt <= Date.now()) {
+    let endAt = 0;
+    try {
+      endAt = Number(sessionStorage.getItem(STORAGE_KEY) || 0);
+      if (!endAt || endAt <= Date.now()) {
+        endAt = Date.now() + DURATION_MS;
+        sessionStorage.setItem(STORAGE_KEY, String(endAt));
+      }
+    } catch (_) {
       endAt = Date.now() + DURATION_MS;
-      sessionStorage.setItem(STORAGE_KEY, String(endAt));
     }
+
+    let countdownTimer = null;
     const tick = () => {
       const remaining = Math.max(0, Math.floor((endAt - Date.now()) / 1000));
       const mins = String(Math.floor(remaining / 60)).padStart(2, "0");
       const secs = String(remaining % 60).padStart(2, "0");
       timerEl.textContent = `${mins}:${secs}`;
+      if (remaining === 0 && countdownTimer) {
+        clearInterval(countdownTimer);
+        countdownTimer = null;
+      }
     };
     tick();
-    setInterval(tick, 1000);
+    countdownTimer = setInterval(tick, 1000);
   }
 
   function isValidPhone(raw) {
     return raw.replace(/\D/g, "").length >= 7;
+  }
+
+  function getFieldValue(container, selector) {
+    const el = container.querySelector(selector);
+    if (
+      el instanceof HTMLInputElement ||
+      el instanceof HTMLSelectElement ||
+      el instanceof HTMLTextAreaElement
+    ) {
+      return el.value.trim();
+    }
+    return "";
+  }
+
+  function trackLeadEvent(contentName) {
+    const fbqFn = window["fbq"];
+    if (typeof fbqFn === "function") {
+      fbqFn("track", "Lead", { content_name: contentName });
+    }
   }
 
   // 5. WhatsApp Floating Quick-Form Popover (asks basic data before opening WhatsApp)
@@ -149,7 +179,8 @@
     waPopover.classList.toggle("open", shouldOpen);
     if (shouldOpen && waTooltip) waTooltip.classList.remove("visible");
     if (shouldOpen) {
-      waPopover.querySelector('input[name="nombre"]')?.focus();
+      const nameInput = waPopover.querySelector('input[name="nombre"]');
+      if (nameInput instanceof HTMLElement) nameInput.focus();
     }
   }
 
@@ -166,12 +197,13 @@
 
   document.addEventListener("click", (e) => {
     if (!waPopover?.classList.contains("open")) return;
-    const target = e.target;
+    const target = e.target instanceof Element ? e.target : null;
+    if (!target) return;
     if (
       !waPopover.contains(target) &&
       !waFabBtn?.contains(target) &&
       !waTooltip?.contains(target) &&
-      !target.closest?.("[data-open-wa]")
+      !target.closest("[data-open-wa]")
     ) {
       toggleWaPopover(false);
     }
@@ -186,24 +218,21 @@
 
   waQuickForm?.addEventListener("submit", (e) => {
     e.preventDefault();
-    const nombre = waQuickForm.querySelector('[name="nombre"]')?.value.trim() || "";
-    const whatsappInput = waQuickForm.querySelector('[name="whatsapp"], [name="telefono"]');
-    const whatsapp = whatsappInput?.value.trim() || "";
-    const programa = waQuickForm.querySelector('[name="programa"]')?.value.trim() || "Diagnóstico General";
-    const modalidad = waQuickForm.querySelector('[name="modalidad"]')?.value.trim() || "Por definir";
+    const nombre = getFieldValue(waQuickForm, '[name="nombre"]');
+    const whatsapp = getFieldValue(waQuickForm, '[name="whatsapp"], [name="telefono"]');
+    const programa = getFieldValue(waQuickForm, '[name="programa"]') || "Diagnóstico General";
+    const modalidad = getFieldValue(waQuickForm, '[name="modalidad"]') || "Por definir";
     const statusEl = waQuickForm.querySelector(".form-status");
 
     if (!nombre || !isValidPhone(whatsapp)) {
-      if (statusEl) {
+      if (statusEl instanceof HTMLElement) {
         statusEl.style.color = "var(--crimson)";
         statusEl.textContent = "Ingresa tu nombre y un WhatsApp válido (mín. 7 dígitos).";
       }
       return;
     }
 
-    if (typeof fbq === "function") {
-      fbq("track", "Lead", { content_name: `WhatsApp QuickForm - ${programa}` });
-    }
+    trackLeadEvent(`WhatsApp QuickForm - ${programa}`);
 
     const msg =
       `¡Hola English Alive! 👋 Quiero pedir mi *Clase de Diagnóstico + Evaluación GRATIS*:\n\n` +
@@ -212,7 +241,7 @@
       `*Programa:* ${programa}\n` +
       `*Modalidad:* ${modalidad}`;
 
-    if (statusEl) {
+    if (statusEl instanceof HTMLElement) {
       statusEl.style.color = "var(--emerald)";
       statusEl.textContent = "¡Listo! Abriendo WhatsApp...";
     }
@@ -226,7 +255,7 @@
     btn.addEventListener("click", () => {
       const planValue = btn.getAttribute("data-select-plan");
       const programSelect = document.querySelector('#contacto select[name="programa"], #registro select[name="programa"]');
-      if (programSelect && planValue) {
+      if (programSelect instanceof HTMLSelectElement && planValue) {
         const match = Array.from(programSelect.options).find((opt) => opt.value === planValue || opt.text === planValue);
         if (match) programSelect.value = match.value;
       }
@@ -236,19 +265,19 @@
   // 7. High-Conversion Lead Form Submit -> Meta Pixel Lead Event + WhatsApp Redirect
   const leadForms = document.querySelectorAll(".cro-form");
   leadForms.forEach((form) => {
-    if (form.id === "waQuickForm") return;
+    if (form.id === "waQuickForm" || form.id === "quizFinalForm") return;
     form.addEventListener("submit", (e) => {
       e.preventDefault();
 
-      const nombre = form.querySelector('[name="nombre"]')?.value.trim() || "";
-      const whatsapp = form.querySelector('[name="whatsapp"]')?.value.trim() || "";
-      const programa = form.querySelector('[name="programa"]')?.value.trim() || "Inglés General";
-      const modalidad = form.querySelector('[name="modalidad"]')?.value.trim() || "Por definir";
-      const objetivo = form.querySelector('[name="objetivo"]')?.value.trim() || "Recibir diagnóstico gratuito";
+      const nombre = getFieldValue(form, '[name="nombre"]');
+      const whatsapp = getFieldValue(form, '[name="whatsapp"]');
+      const programa = getFieldValue(form, '[name="programa"]') || "Inglés General";
+      const modalidad = getFieldValue(form, '[name="modalidad"]') || "Por definir";
+      const objetivo = getFieldValue(form, '[name="objetivo"]') || "Recibir diagnóstico gratuito";
       const statusEl = form.querySelector(".form-status");
 
       if (!nombre || !isValidPhone(whatsapp)) {
-        if (statusEl) {
+        if (statusEl instanceof HTMLElement) {
           statusEl.style.color = "var(--crimson)";
           statusEl.textContent = "Por favor ingresa tu nombre y un WhatsApp válido (mín. 7 dígitos).";
         }
@@ -259,9 +288,7 @@
          META PIXEL EVENTO LEAD:
          Dispara automáticamente el evento Lead cuando se envía el formulario.
          ==================================================================== */
-      if (typeof fbq === "function") {
-        fbq("track", "Lead", { content_name: programa });
-      }
+      trackLeadEvent(programa);
 
       const text =
         `¡Hola English Alive! 👋 Quiero reclamar mi *Clase de Diagnóstico + Evaluación de Nivel GRATIS*.\n\n` +
@@ -273,7 +300,8 @@
 
       const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 
-      if (statusEl) {
+      if (statusEl instanceof HTMLElement) {
+        statusEl.style.color = "var(--emerald)";
         statusEl.textContent = "¡Listo! Abriendo WhatsApp con tu diagnóstico...";
       }
 
