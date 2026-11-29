@@ -1095,6 +1095,33 @@ h1, h2, h3, h4 {
   margin: 0;
 }
 
+/* ---------- Diagnostic Steps Guide ---------- */
+.diagnostic-steps {
+  background: var(--sky);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+.diagnostic-steps-title {
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--navy);
+  margin: 0 0 8px;
+}
+.diagnostic-steps-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.diagnostic-steps-list li {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
 /* ---------- FAQ Accordion ---------- */
 .faq-list {
   max-width: 820px;

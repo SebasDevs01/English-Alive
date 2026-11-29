@@ -49,6 +49,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="icon" href="/English-Alive/assets/images/logo.jpg" type="image/jpeg">
+  <link rel="apple-touch-icon" href="/English-Alive/assets/images/logo.jpg">
 
   <!-- ====================================================================
        META PIXEL CODE — CAMPAÑA NIÑOS Y ADOLESCENTES:
@@ -373,11 +375,11 @@
           <form class="cro-form">
             <div class="field">
               <label for="ninosNombre">Nombre del padre / madre o acudiente</label>
-              <input id="ninosNombre" name="nombre" required placeholder="Ej: Carolina Méndez">
+              <input id="ninosNombre" name="nombre" required placeholder="Ej: Carolina Méndez" autocomplete="name">
             </div>
             <div class="field">
               <label for="ninosWa">Tu WhatsApp</label>
-              <input id="ninosWa" name="whatsapp" type="tel" required placeholder="Ej: 316 870 6057">
+              <input id="ninosWa" name="whatsapp" type="tel" required placeholder="Ej: 316 870 6057" autocomplete="tel" inputmode="tel">
             </div>
             <div class="field">
               <label for="ninosPrograma">Edad / Programa de interés</label>
@@ -463,7 +465,7 @@
     <div class="wrap">
       <div class="footer-grid">
         <div class="brand" style="color:#fff;">
-          <span class="brand-logo"><img src="../assets/images/logo.jpg" alt="English Alive"></span>
+          <span class="brand-logo"><img src="../assets/images/logo.jpg" alt="English Alive" loading="lazy"></span>
           <span>ENGLISH ALIVE <span class="brand-sub" style="color:var(--gold);">Niños &amp; Adolescentes</span></span>
         </div>
         <div class="footer-links">
@@ -489,8 +491,8 @@
       <button type="button" class="wa-popover-close" id="waPopoverClose" aria-label="Cerrar">✕</button>
     </div>
     <form class="wa-popover-body" id="waQuickForm" novalidate>
-      <input id="wqNombre" name="nombre" type="text" placeholder="Nombre del papá/mamá *" required>
-      <input id="wqTelefono" name="whatsapp" type="tel" placeholder="Tu WhatsApp (Ej: 3001234567) *" required>
+      <input id="wqNombre" name="nombre" type="text" placeholder="Nombre del papá/mamá *" required autocomplete="name">
+      <input id="wqTelefono" name="whatsapp" type="tel" placeholder="Tu WhatsApp (Ej: 3001234567) *" required autocomplete="tel" inputmode="tel">
       <select id="wqPrograma" name="programa">
         <option value="Niños (6-12 años)">Programa: Niños (6-12 años)</option>
         <option value="Jóvenes (13-17 años)">Programa: Jóvenes (13-17 años)</option>

@@ -6,6 +6,16 @@
 (function () {
   const WHATSAPP_NUMBER = "573168706057"; // Número principal English Alive (Colombia)
 
+  // UTM capture para atribución Meta Ads
+  function getUTM() {
+    const p = new URLSearchParams(window.location.search);
+    const parts = [];
+    if (p.get("utm_campaign")) parts.push(`*Campaña:* ${p.get("utm_campaign")}`);
+    if (p.get("utm_content"))  parts.push(`*Anuncio:* ${p.get("utm_content")}`);
+    if (p.get("utm_source"))   parts.push(`*Fuente:* ${p.get("utm_source")}`);
+    return parts.length ? "\n" + parts.join("\n") : "";
+  }
+
   // 1. Mobile Navigation Drawer
   const menuToggle = document.getElementById("menuToggle");
   const mobileDrawer = document.getElementById("mobileDrawer");
@@ -239,7 +249,7 @@
       `*Nombre:* ${nombre}\n` +
       `*WhatsApp:* ${whatsapp}\n` +
       `*Programa:* ${programa}\n` +
-      `*Modalidad:* ${modalidad}`;
+      `*Modalidad:* ${modalidad}${getUTM()}`;
 
     if (statusEl instanceof HTMLElement) {
       statusEl.style.color = "var(--emerald)";
@@ -323,7 +333,7 @@
         `*WhatsApp:* ${whatsapp}\n` +
         `*Programa de interés:* ${programa}\n` +
         `*Modalidad preferida:* ${modalidad}\n` +
-        `*Objetivo / Meta:* ${objetivo}`;
+        `*Objetivo / Meta:* ${objetivo}${getUTM()}`;
 
       const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 

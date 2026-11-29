@@ -56,6 +56,8 @@
 
   <!-- Styles -->
   <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="icon" href="/English-Alive/assets/images/logo.jpg" type="image/jpeg">
+  <link rel="apple-touch-icon" href="/English-Alive/assets/images/logo.jpg">
 
   <!-- ====================================================================
        META PIXEL CODE — INSTRUCCIONES:
@@ -231,7 +233,7 @@
           <!-- Slide 1: Niños -->
           <div class="banner-slide active" data-banner-slide="ninos">
             <div class="banner-media">
-              <img src="assets/images/course-ninos.jpg" alt="Curso de inglés para niños con actividades dinámicas">
+              <img src="assets/images/course-ninos.jpg" alt="Curso de inglés para niños con actividades dinámicas" loading="lazy">
               <span class="banner-media-tag">Primaria · 6 a 12 años</span>
             </div>
             <div class="banner-content">
@@ -254,7 +256,7 @@
           <div class="banner-slide" data-banner-slide="jovenes">
             <div class="banner-media">
               <img src="assets/images/course-jovenes.jpg"
-                alt="Curso de inglés para jóvenes de bachillerato y preuniversitarios">
+                alt="Curso de inglés para jóvenes de bachillerato y preuniversitarios" loading="lazy">
               <span class="banner-media-tag">Bachillerato · 13 a 17 años</span>
             </div>
             <div class="banner-content">
@@ -276,7 +278,7 @@
           <!-- Slide 3: Adultos & Intérpretes -->
           <div class="banner-slide" data-banner-slide="adultos">
             <div class="banner-media">
-              <img src="assets/images/course-adultos.jpg" alt="Inglés para adultos e intérpretes bilingües">
+              <img src="assets/images/course-adultos.jpg" alt="Inglés para adultos e intérpretes bilingües" loading="lazy">
               <span class="banner-media-tag">Profesionales &amp; Intérpretes</span>
             </div>
             <div class="banner-content">
@@ -299,7 +301,7 @@
           <div class="banner-slide" data-banner-slide="certificacion">
             <div class="banner-media">
               <img src="assets/images/course-certificacion.jpg"
-                alt="Preparación para exámenes y certificaciones internacionales de inglés">
+                alt="Preparación para exámenes y certificaciones internacionales de inglés" loading="lazy">
               <span class="banner-media-tag">B1 · B2 · C1 · Internacional</span>
             </div>
             <div class="banner-content">
@@ -786,11 +788,11 @@
           <form class="cro-form" id="mainContactForm">
             <div class="field">
               <label for="nombre">Nombre completo</label>
-              <input id="nombre" name="nombre" required placeholder="Ej: Juan Pablo Torres">
+              <input id="nombre" name="nombre" required placeholder="Ej: Juan Pablo Torres" autocomplete="name">
             </div>
             <div class="field">
               <label for="whatsapp">Número de WhatsApp</label>
-              <input id="whatsapp" name="whatsapp" type="tel" required placeholder="Ej: 316 870 6057">
+              <input id="whatsapp" name="whatsapp" type="tel" required placeholder="Ej: 316 870 6057" autocomplete="tel" inputmode="tel">
             </div>
             <div class="field">
               <label for="programa">Programa de interés</label>
@@ -814,8 +816,16 @@
             </div>
             <div class="field">
               <label for="objetivo">¿Cuál es tu objetivo principal? (Opcional)</label>
-              <textarea id="objetivo" name="objetivo" rows="2"
+              <textarea id="objetivo" name="objetivo" rows="2" autocomplete="off"
                 placeholder="Ej: Aprender desde cero, certificar B2 para la universidad o curso para mi hijo..."></textarea>
+            </div>
+            <div class="diagnostic-steps">
+              <p class="diagnostic-steps-title">🎓 ¿Qué pasa cuando nos escribes?</p>
+              <ol class="diagnostic-steps-list">
+                <li>✓ Un asesor te responde en minutos (sin presión de venta)</li>
+                <li>✓ Evalúas tu nivel en una charla de 15 min — sin costo</li>
+                <li>✓ Recibes horarios, plan y tarifa exacta por WhatsApp</li>
+              </ol>
             </div>
             <button type="submit" class="btn btn-gold btn-lg" style="width:100%;">
               Reclamar mi Diagnóstico por WhatsApp ↗
@@ -899,7 +909,7 @@
     <div class="wrap">
       <div class="footer-grid">
         <div class="brand" style="color:#fff;">
-          <span class="brand-logo"><img src="assets/images/logo.jpg" alt="English Alive"></span>
+          <span class="brand-logo"><img src="assets/images/logo.jpg" alt="English Alive" loading="lazy"></span>
           <span>
             ENGLISH ALIVE
             <span class="brand-sub" style="color:var(--gold);">New World · New Skills</span>
@@ -930,8 +940,8 @@
       <button type="button" class="wa-popover-close" id="waPopoverClose" aria-label="Cerrar">✕</button>
     </div>
     <form class="wa-popover-body" id="waQuickForm">
-      <input name="nombre" required placeholder="Tu nombre completo *">
-      <input name="whatsapp" type="tel" required placeholder="Tu número de WhatsApp *">
+      <input name="nombre" required placeholder="Tu nombre completo *" autocomplete="name">
+      <input name="whatsapp" type="tel" required placeholder="Tu número de WhatsApp *" autocomplete="tel" inputmode="tel">
       <select name="programa" required>
         <option value="Inglés para Niños (6-12)">Curso para Niños (6-12 años)</option>
         <option value="Inglés para Jóvenes (13-17)">Curso para Jóvenes (13-17 años)</option>
