@@ -1409,6 +1409,113 @@ h1, h2, h3, h4 {
   color: #fff;
 }
 
+/* ---------- Impact Numbers Strip ---------- */
+.impact-strip {
+  background: var(--navy-deep);
+  padding: 36px 0;
+  border-top: 3px solid var(--gold);
+}
+.impact-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  text-align: center;
+}
+.impact-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 8px;
+}
+.impact-num {
+  font-family: var(--font-head);
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 900;
+  color: var(--gold);
+  line-height: 1;
+}
+.impact-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #c5d6ea;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-align: center;
+  max-width: 130px;
+}
+
+/* ---------- Why English Alive Section ---------- */
+.why-section {
+  background: var(--paper);
+}
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 40px;
+}
+.why-card {
+  background: var(--soft);
+  border-radius: var(--radius-md);
+  padding: 28px 24px;
+  border: 1.5px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+.why-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--blue);
+}
+.why-card--highlight {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+  color: #fff;
+  border-color: transparent;
+}
+.why-card--highlight h3,
+.why-card--highlight p {
+  color: #fff;
+}
+.why-card--highlight .why-tag {
+  background: rgba(255,255,255,.12);
+  color: #d6eaf8;
+  border-color: rgba(255,255,255,.2);
+}
+.why-icon {
+  font-size: 2.2rem;
+  line-height: 1;
+}
+.why-card h3 {
+  font-family: var(--font-head);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin: 0;
+  line-height: 1.3;
+}
+.why-card p {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.65;
+}
+.why-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--blue);
+  background: var(--sky);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 3px 10px;
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
 /* ---------- Clear Plans / Direct Enrollment ---------- */
 .plans-grid {
   display: grid;
@@ -1622,8 +1729,13 @@ h1, h2, h3, h4 {
 
   .cards-3,
   .steps-3,
-  .youth-grid {
+  .youth-grid,
+  .why-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .impact-grid {
+    grid-template-columns: repeat(3, 1fr);
   }
 
   .trust-grid {
@@ -1645,8 +1757,17 @@ h1, h2, h3, h4 {
   .cards-2,
   .steps-3,
   .trust-grid,
-  .youth-grid {
+  .youth-grid,
+  .why-grid {
     grid-template-columns: 1fr;
+  }
+
+  .impact-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .impact-grid .impact-item:last-child {
+    grid-column: 1 / -1;
   }
 
   .section {
